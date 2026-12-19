@@ -10,13 +10,6 @@ Arcade Vault is an online platform for playing games and competing for the highe
 
 Work follows **Spec Driven Design** with the `/spec` and `/spec-impl` skills from `Klerith/fernando-skills` (install with `npx skills@latest add Klerith/fernando-skills`). Write a spec before implementing new features.
 
-## Commands
-
-- `npm run dev` starts the dev server (Turbopack) at http://localhost:3000
-- `npm run build` makes a production build; `npm start` serves it
-- `npm run lint` runs ESLint (flat config: `eslint-config-next` core-web-vitals + typescript)
-
-No test framework is configured yet.
 
 ## Stack and configuration
 
@@ -29,3 +22,6 @@ No test framework is configured yet.
 - Layouts and pages use the global typed props helpers (for example `LayoutProps<"/">`, `PageProps<"/route">`) that Next generates; no import is needed.
 - Path alias: `@/*` points to the repo root.
 - The README and project docs are written in Spanish.
+
+## Skills
+Usa siempre /frontend-design para diseñar la interfaz de usuario.
