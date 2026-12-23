@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useSession } from "@/components/session-provider";
 import { GAMES } from "@/lib/games";
-import { seededScores, type ScoreRow } from "@/lib/scores";
+import { idSeed, seededScores, type ScoreRow } from "@/lib/scores";
 
 const TOP = ["top1", "top2", "top3"];
 const fmt = (n: number) => n.toLocaleString("es-ES");
@@ -30,7 +30,7 @@ function PodiumSlot({ row, place }: { row: ScoreRow; place: "gold" | "silver" | 
 export function HallOfFame() {
   const { user, scores } = useSession();
   const [tab, setTab] = useState(GAMES[0].id);
-  const rows = useMemo(() => seededScores(tab.length * 23 + 7, 12), [tab]);
+  const rows = useMemo(() => seededScores(idSeed(tab) * 23 + 7, 12), [tab]);
   const game = GAMES.find((g) => g.id === tab) ?? GAMES[0];
 
   // Mejor marca guardada por el usuario actual (por nombre) en el juego activo.

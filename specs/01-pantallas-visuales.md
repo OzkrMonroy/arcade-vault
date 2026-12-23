@@ -93,7 +93,7 @@ const SCORES_KEY = "av_scores"; // JSON de SavedScore[]
 
 Convenciones:
 
-- Las semillas son las de la plantilla: Detalle usa `id.length * 17 + 3` con 10 filas; Salón usa `id.length * 23 + 7` con 12 filas.
+- Las semillas parten de `idSeed(id)` (suma de los códigos de los caracteres del id), exportada desde `lib/scores.ts`: Detalle usa `idSeed(id) * 17 + 3` con 10 filas; Salón usa `idSeed(id) * 23 + 7` con 12 filas.
 - Los números se formatean con `toLocaleString("es-ES")`.
 - `seededScores` es determinista, así que puede ejecutarse en servidor sin desajustes de hidratación.
 
@@ -191,6 +191,8 @@ lib/
 - **No:** redirigir a `/` en silencio. Oculta errores de enlaces.
 - **Sí:** "TU MEJOR MARCA" se calcula con las puntuaciones reales guardadas en `av_scores`.
 - **No:** la fila inventada de la plantilla. Contradiría lo que el usuario guardó.
+- **Sí:** semilla `idSeed(id)` en lugar de `id.length` de la plantilla. Con `id.length`, `caida` y `rocas` (5 letras) mostraban la misma tabla e incumplían "cambiar de pestaña cambia los datos". Decidido durante la implementación.
+- **No:** mantener la semilla de la plantilla con una excepción documentada.
 - **Sí:** búsqueda, categoría y pestaña del Salón como estado local. Evita Suspense extra por `searchParams`.
 - **No:** reflejarlos en la URL por ahora.
 

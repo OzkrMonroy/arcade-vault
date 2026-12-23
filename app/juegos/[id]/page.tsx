@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Leaderboard } from "@/components/leaderboard";
 import { GAMES, getGame } from "@/lib/games";
-import { seededScores } from "@/lib/scores";
+import { idSeed, seededScores } from "@/lib/scores";
 
 export function generateStaticParams() {
   return GAMES.map((g) => ({ id: g.id }));
@@ -13,7 +13,7 @@ export default async function GameDetailPage({ params }: PageProps<"/juegos/[id]
   const game = getGame(id);
   if (!game) notFound();
 
-  const scores = seededScores(id.length * 17 + 3, 10);
+  const scores = seededScores(idSeed(id) * 17 + 3, 10);
 
   return (
     <div className="av-detail fade-in">

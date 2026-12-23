@@ -15,6 +15,16 @@ export const PLAYERS: string[] = [
 ];
 
 /**
+ * Semilla estable por juego: suma de los códigos de los caracteres del id.
+ * Sustituye a `id.length` de la plantilla, que daba la misma tabla a ids de igual longitud (caida/rocas).
+ */
+export function idSeed(id: string): number {
+  let sum = 0;
+  for (const ch of id) sum += ch.codePointAt(0) ?? 0;
+  return sum;
+}
+
+/**
  * Genera `count` filas ordenadas por puntuación a partir de una semilla.
  * El mismo `seed` produce siempre las mismas filas, así que es seguro en servidor y cliente.
  */
