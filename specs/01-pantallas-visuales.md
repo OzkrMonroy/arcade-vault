@@ -1,6 +1,6 @@
 # SPEC 01 — Pantallas visuales de Arcade Vault
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** —
 > **Fecha:** 2026-12-22
 > **Objetivo:** Portar a Next.js App Router las cinco pantallas de `references/templates/` (Biblioteca, Detalle, Reproductor, Acceso y Salón de la Fama) con datos simulados y sin ningún juego real.
@@ -146,33 +146,33 @@ lib/
 
 ## Criterios de aceptación
 
-- [ ] `npm run build` termina sin errores ni advertencias de Cache Components.
-- [ ] `npm run lint` termina sin errores.
-- [ ] La consola del navegador no muestra errores ni avisos de hidratación en ninguna de las cinco rutas.
-- [ ] `/` muestra el hero "ARCADE VAULT", el buscador, 5 chips y 8 tarjetas.
-- [ ] Escribir "caí" en el buscador deja visible solo la tarjeta CAÍDA.
-- [ ] Pulsar el chip "SHOOTER" deja visibles solo INVASORES y ROCAS.
-- [ ] Una búsqueda sin coincidencias muestra "NO HAY RESULTADOS".
-- [ ] Pulsar una tarjeta o su botón "JUGAR" navega a `/juegos/<id>`.
-- [ ] `/juegos/caida` muestra título, descripción larga, estadísticas y 10 filas de puntuación.
-- [ ] `/juegos/no-existe` y `/juegos/no-existe/jugar` muestran la página 404 retro.
-- [ ] "JUGAR AHORA" navega a `/juegos/<id>/jugar`; "VOLVER AL VAULT" navega a `/`.
-- [ ] En el Reproductor la puntuación aumenta sola y deja de aumentar al pulsar PAUSA.
-- [ ] Con pausa activa se ve el overlay "EN PAUSA" y el botón dice "REANUDAR".
-- [ ] Pulsar FIN abre el modal con la puntuación final.
-- [ ] "GUARDAR PUNTUACIÓN" añade una entrada `{ game, score, name, at }` a `av_scores` y muestra "▸ PUNTUACIÓN GUARDADA_".
-- [ ] "JUGAR DE NUEVO" cierra el modal y reinicia puntuación a 0, vidas a 3 y nivel a 01.
-- [ ] "SALIR" navega a `/juegos/<id>`.
-- [ ] En `/auth` la pestaña "CREAR CUENTA" muestra el campo de correo y "INICIAR SESIÓN" lo oculta.
-- [ ] Enviar el formulario con usuario "px_kai" guarda `{"name":"PX_KAI"}` en `av_user`, navega a `/` y `Nav` muestra "PX_KAI ▾".
-- [ ] Recargar la página mantiene la sesión iniciada.
-- [ ] Pulsar "PX_KAI ▾" borra `av_user` y `Nav` vuelve a mostrar "Iniciar Sesión".
-- [ ] En el Reproductor con sesión iniciada, el HUD muestra el nombre del usuario; sin sesión muestra "INVITADO".
-- [ ] `/salon` muestra 8 pestañas, el podio con 3 jugadores y una tabla de 12 filas; cambiar de pestaña cambia los datos.
-- [ ] La fila "TU MEJOR MARCA" aparece solo si hay sesión y una puntuación guardada para el juego activo, y muestra la mayor de ellas.
-- [ ] En `/juegos/caida` el enlace "Biblioteca" de `Nav` está activo; en `/salon` lo está "Salón de la Fama".
-- [ ] Por debajo del breakpoint móvil de `globals.css` aparece la hamburguesa y abre el panel lateral; pulsar el fondo lo cierra.
-- [ ] Ninguna pantalla contiene un juego jugable.
+- [x] `npm run build` termina sin errores ni advertencias de Cache Components.
+- [x] `npm run lint` termina sin errores.
+- [x] La consola del navegador no muestra errores ni avisos de hidratación en ninguna de las cinco rutas.
+- [x] `/` muestra el hero "ARCADE VAULT", el buscador, 5 chips y 8 tarjetas.
+- [x] Escribir "caí" en el buscador deja visible solo la tarjeta CAÍDA.
+- [x] Pulsar el chip "SHOOTER" deja visibles solo INVASORES y ROCAS.
+- [x] Una búsqueda sin coincidencias muestra "NO HAY RESULTADOS".
+- [x] Pulsar una tarjeta o su botón "JUGAR" navega a `/juegos/<id>`.
+- [x] `/juegos/caida` muestra título, descripción larga, estadísticas y 10 filas de puntuación.
+- [x] `/juegos/no-existe` y `/juegos/no-existe/jugar` muestran la página 404 retro.
+- [x] "JUGAR AHORA" navega a `/juegos/<id>/jugar`; "VOLVER AL VAULT" navega a `/`.
+- [x] En el Reproductor la puntuación aumenta sola y deja de aumentar al pulsar PAUSA.
+- [x] Con pausa activa se ve el overlay "EN PAUSA" y el botón dice "REANUDAR".
+- [x] Pulsar FIN abre el modal con la puntuación final.
+- [x] "GUARDAR PUNTUACIÓN" añade una entrada `{ game, score, name, at }` a `av_scores` y muestra "▸ PUNTUACIÓN GUARDADA_".
+- [x] "JUGAR DE NUEVO" cierra el modal y reinicia puntuación a 0, vidas a 3 y nivel a 01.
+- [x] "SALIR" navega a `/juegos/<id>`.
+- [x] En `/auth` la pestaña "CREAR CUENTA" muestra el campo de correo y "INICIAR SESIÓN" lo oculta.
+- [x] Enviar el formulario con usuario "px_kai" guarda `{"name":"PX_KAI"}` en `av_user`, navega a `/` y `Nav` muestra "PX_KAI ▾".
+- [x] Recargar la página mantiene la sesión iniciada.
+- [x] Pulsar "PX_KAI ▾" borra `av_user` y `Nav` vuelve a mostrar "Iniciar Sesión".
+- [x] En el Reproductor con sesión iniciada, el HUD muestra el nombre del usuario; sin sesión muestra "INVITADO".
+- [x] `/salon` muestra 8 pestañas, el podio con 3 jugadores y una tabla de 12 filas; cambiar de pestaña cambia los datos.
+- [x] La fila "TU MEJOR MARCA" aparece solo si hay sesión y una puntuación guardada para el juego activo, y muestra la mayor de ellas.
+- [x] En `/juegos/caida` el enlace "Biblioteca" de `Nav` está activo; en `/salon` lo está "Salón de la Fama".
+- [x] Por debajo del breakpoint móvil de `globals.css` aparece la hamburguesa y abre el panel lateral; pulsar el fondo lo cierra.
+- [x] Ninguna pantalla contiene un juego jugable.
 
 ---
 
