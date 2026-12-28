@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Activity } from "@/components/home/activity";
 import { FeatureIcon, type FeatureIconKind } from "@/components/home/feature-icon";
 import { MiniCard } from "@/components/home/mini-card";
 import { Silhouettes } from "@/components/home/silhouettes";
@@ -90,6 +91,15 @@ export default function HomePage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-yellow">{"// 03"}</div>
+          <h2 className="section-title">ACTIVIDAD EN VIVO</h2>
+          <div className="section-rule" />
+        </div>
+        <Activity />
       </section>
 
       <section className="home-final">

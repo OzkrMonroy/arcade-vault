@@ -465,7 +465,7 @@
   .cover-snake::after {
     content: "";
     position: absolute; inset: 0;
-    background-image:
+    background:
       radial-gradient(circle at 70% 50%, var(--magenta) 0 6px, transparent 7px),
       linear-gradient(90deg, var(--green) 0 40px, transparent 40px) 20% 50% / 200px 12px no-repeat,
       linear-gradient(90deg, var(--green) 0 12px, transparent 12px) calc(20% + 40px) calc(50% - 12px)/12px 12px no-repeat,
@@ -1116,7 +1116,7 @@
 
   /* ===== ACTIVITY (leaderboard + ticker) ===== */
   .activity-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
-  @media (max-width: 900px) { .activity-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .activity-grid { grid-template-columns: minmax(0, 1fr); } }
   .activity-card { background: var(--bg-2); border: 1px solid var(--line); padding: 0; }
   .ac-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); min-width: 0; }
   .ac-title { font-size: 10px; letter-spacing: 0.1em; color: var(--cyan); text-shadow: 0 0 8px rgba(0,245,255,0.5); min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1137,6 +1137,12 @@
   .tk-s { font-family: var(--pixel); font-size: 11px; color: var(--yellow); text-shadow: 0 0 6px rgba(245,255,0,0.5); }
   .tk-t { font-size: 11px; color: var(--ink-faint); letter-spacing: 0.08em; }
   @media (max-width: 520px) { .tick-row { grid-template-columns: 1fr auto; row-gap: 4px; } .tk-mid, .tk-t { grid-column: 1 / -1; } }
+  /* En móvil cada fila ocupa varias líneas: sin tope de altura se ven las 7 puntuaciones. */
+  @media (max-width: 520px) {
+    .ticker { max-height: none; }
+    .ac-head { flex-wrap: wrap; }
+    .lb-link { white-space: nowrap; }
+  }
 
   .top-list { padding: 10px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
   .top-row {
