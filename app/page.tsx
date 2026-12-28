@@ -1,5 +1,21 @@
 import Link from "next/link";
+import { FeatureIcon, type FeatureIconKind } from "@/components/home/feature-icon";
+import { MiniCard } from "@/components/home/mini-card";
 import { Silhouettes } from "@/components/home/silhouettes";
+import { GAMES, type GameColor } from "@/lib/games";
+
+const FEATURES: { icon: FeatureIconKind; title: string; desc: string; color: GameColor }[] = [
+  { icon: "GAMEPAD", title: "JUEGOS CLÁSICOS", desc: "Arkanoid, Tetris, Snake y muchos más. Los mejores arcades de todos los tiempos en un solo lugar.", color: "cyan" },
+  { icon: "FREE", title: "100% GRATIS", desc: "Sin suscripciones, sin pagos ocultos. Todos los juegos disponibles de forma gratuita.", color: "yellow" },
+  { icon: "TROPHY", title: "LADDER BOARDS", desc: "Compite con jugadores de todo el mundo. Escala el ranking y demuestra quién es el mejor.", color: "magenta" },
+  { icon: "ROCKET", title: "SIEMPRE CRECIENDO", desc: "Agregamos nuevos juegos constantemente. Vuelve seguido, siempre habrá algo nuevo que jugar.", color: "green" },
+];
+
+const STATS = [
+  { value: String(GAMES.length), unit: "JUEGOS", note: "Y CONTANDO" },
+  { value: "MILES", unit: "DE PARTIDAS", note: "JUGADAS CADA DÍA" },
+  { value: "GLOBAL", unit: "RANKING", note: "COMPITE CON EL MUNDO" },
+];
 
 export default function HomePage() {
   return (
@@ -28,6 +44,51 @@ export default function HomePage() {
             <span>DESLIZA</span>
             <span className="arrow">▼</span>
           </div>
+        </div>
+      </section>
+
+      <section className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-magenta">{"// 01"}</div>
+          <h2 className="section-title">¿POR QUÉ ARCADE VAULT?</h2>
+          <div className="section-rule" />
+        </div>
+        <div className="feature-grid">
+          {FEATURES.map((f) => (
+            <div key={f.icon} className={"feature-card " + f.color}>
+              <FeatureIcon kind={f.icon} />
+              <div className="ft-title pixel">{f.title}</div>
+              <div className="ft-desc">{f.desc}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-cyan">{"// 02"}</div>
+          <h2 className="section-title">JUEGOS DISPONIBLES AHORA</h2>
+          <div className="section-rule" />
+        </div>
+        <div className="mini-rail">
+          {GAMES.slice(0, 6).map((game) => (
+            <MiniCard key={game.id} game={game} />
+          ))}
+        </div>
+        <div className="mt-6 text-center">
+          <Link href="/juegos" className="btn lg">VER TODOS LOS JUEGOS →</Link>
+        </div>
+      </section>
+
+      <section className="home-stats">
+        <div className="stats-inner">
+          {STATS.map((s) => (
+            <div key={s.unit} className="stat-block">
+              <div className="stat-n neon-yellow">{s.value}</div>
+              <div className="stat-u pixel">{s.unit}</div>
+              <div className="stat-s">{s.note}</div>
+            </div>
+          ))}
         </div>
       </section>
 
