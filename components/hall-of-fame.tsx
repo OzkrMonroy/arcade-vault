@@ -99,7 +99,7 @@ export function HallOfFame() {
       </div>
 
       <div className="mt-8 text-center">
-        <Link href="/" className="btn lg">VOLVER A LA BIBLIOTECA</Link>
+        <Link href="/juegos" className="btn lg">VOLVER A LA BIBLIOTECA</Link>
       </div>
     </div>
   );

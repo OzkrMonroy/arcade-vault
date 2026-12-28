@@ -18,12 +18,12 @@ export function AuthForm() {
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     login(user);
-    router.push("/");
+    router.push("/juegos");
   };
 
   const playAsGuest = () => {
     logout();
-    router.push("/");
+    router.push("/juegos");
   };
 
   return (
