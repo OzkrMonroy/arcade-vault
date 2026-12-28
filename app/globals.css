@@ -1168,7 +1168,7 @@
 
   /* ===== PRICING ===== */
   .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-  @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .pricing-grid { grid-template-columns: minmax(0, 1fr); } }
   .price-card {
     position: relative;
     background: linear-gradient(180deg, var(--bg-2), #0a0e16);
@@ -1212,6 +1212,13 @@
     text-shadow: 0 0 8px rgba(255,0,110,0.6);
     box-shadow: 0 0 14px rgba(255,0,110,0.35), inset 0 0 8px rgba(255,0,110,0.2);
     z-index: 3;
+  }
+
+  /* En móvil el sello no debe salirse de la pantalla ni partirse "/ SIEMPRE". */
+  @media (max-width: 520px) {
+    .pc-stamp { right: -8px; }
+    .pc-amount { flex-wrap: wrap; }
+    .pc-amount-u { white-space: nowrap; }
   }
 
   .pricing-faq { display: flex; flex-direction: column; gap: 14px; justify-content: center; }

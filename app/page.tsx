@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Activity } from "@/components/home/activity";
 import { FeatureIcon, type FeatureIconKind } from "@/components/home/feature-icon";
 import { MiniCard } from "@/components/home/mini-card";
+import { Pricing } from "@/components/home/pricing";
 import { Silhouettes } from "@/components/home/silhouettes";
 import { GAMES, type GameColor } from "@/lib/games";
 
@@ -100,6 +101,15 @@ export default function HomePage() {
           <div className="section-rule" />
         </div>
         <Activity />
+      </section>
+
+      <section className="home-section">
+        <div className="section-head">
+          <div className="kicker pixel neon-green">{"// 04"}</div>
+          <h2 className="section-title">PRECIOS</h2>
+          <div className="section-rule" />
+        </div>
+        <Pricing />
       </section>
 
       <section className="home-final">
