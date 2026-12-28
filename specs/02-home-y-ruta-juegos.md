@@ -1,6 +1,6 @@
 # SPEC 02 — Home y biblioteca en `/juegos`
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-28
 > **Objetivo:** Mostrar en `/` la nueva pantalla de home de `references/templates/home-about/` y mover la Biblioteca a `/juegos`, con la navegación actualizada.
@@ -137,40 +137,40 @@ Antes de escribir código, consultar la documentación local de Next (`node_modu
 
 **Rutas y enlaces**
 
-- [ ] `/` muestra el titular "EL ARCADE CLÁSICO ESTÁ DE VUELTA" y no muestra el buscador de juegos.
-- [ ] `/juegos` muestra el hero "ARCADE VAULT", el buscador, 5 chips y 8 tarjetas.
-- [ ] En `/juegos`, buscar "caí" deja solo CAÍDA y el chip "SHOOTER" deja solo INVASORES y ROCAS.
-- [ ] "VOLVER AL VAULT" en `/juegos/caida` y en el modal de fin del Reproductor lleva a `/juegos`.
-- [ ] "VOLVER A LA BIBLIOTECA" en `/salon` lleva a `/juegos`.
-- [ ] Enviar el formulario de `/auth` lleva a `/juegos`; "JUGAR COMO INVITADO" también.
-- [ ] El botón del 404 lleva a `/`.
+- [x] `/` muestra el titular "EL ARCADE CLÁSICO ESTÁ DE VUELTA" y no muestra el buscador de juegos.
+- [x] `/juegos` muestra el hero "ARCADE VAULT", el buscador, 5 chips y 8 tarjetas.
+- [x] En `/juegos`, buscar "caí" deja solo CAÍDA y el chip "SHOOTER" deja solo INVASORES y ROCAS.
+- [x] "VOLVER AL VAULT" en `/juegos/caida` y en el modal de fin del Reproductor lleva a `/juegos`.
+- [x] "VOLVER A LA BIBLIOTECA" en `/salon` lleva a `/juegos`.
+- [x] Enviar el formulario de `/auth` lleva a `/juegos`; "JUGAR COMO INVITADO" también.
+- [x] El botón del 404 lleva a `/`.
 
 **Navegación**
 
-- [ ] La barra y el panel móvil muestran "Inicio", "Biblioteca" y "Salón de la Fama", en ese orden.
-- [ ] "Acerca de" no aparece en ninguna parte y `/about` muestra el 404.
-- [ ] En `/` solo está activo "Inicio".
-- [ ] En `/juegos`, `/juegos/caida` y `/juegos/caida/jugar` solo está activo "Biblioteca".
-- [ ] Pulsar el logo lleva a `/`.
-- [ ] Pulsar un enlace del panel móvil navega y cierra el panel.
+- [x] La barra y el panel móvil muestran "Inicio", "Biblioteca" y "Salón de la Fama", en ese orden.
+- [x] "Acerca de" no aparece en ninguna parte y `/about` muestra el 404.
+- [x] En `/` solo está activo "Inicio".
+- [x] En `/juegos`, `/juegos/caida` y `/juegos/caida/jugar` solo está activo "Biblioteca".
+- [x] Pulsar el logo lleva a `/`.
+- [x] Pulsar un enlace del panel móvil navega y cierra el panel.
 
 **Home**
 
-- [ ] Se ven los siete bloques en el orden definido en el alcance.
-- [ ] El bloque `// 02` muestra 6 tarjetas y cada una navega a `/juegos/<id>`.
-- [ ] La primera estadística muestra "8", igual a `GAMES.length`.
-- [ ] El bloque `// 03` muestra 7 puntuaciones y 5 jugadores; "VER SALÓN →" lleva a `/salon`.
-- [ ] "EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS →" e "INSERTAR MONEDA →" llevan a `/juegos`.
-- [ ] "CREAR CUENTA" y "EMPEZAR GRATIS →" llevan a `/auth`.
-- [ ] Las secciones posteriores al hero aparecen al hacer scroll.
-- [ ] Con `prefers-reduced-motion: reduce` o sin JavaScript, todas las secciones son visibles sin hacer scroll.
-- [ ] A 375 px de ancho la home no tiene scroll horizontal.
+- [x] Se ven los siete bloques en el orden definido en el alcance.
+- [x] El bloque `// 02` muestra 6 tarjetas y cada una navega a `/juegos/<id>`.
+- [x] La primera estadística muestra "8", igual a `GAMES.length`.
+- [x] El bloque `// 03` muestra 7 puntuaciones y 5 jugadores; "VER SALÓN →" lleva a `/salon`.
+- [x] "EXPLORAR JUEGOS", "VER TODOS LOS JUEGOS →" e "INSERTAR MONEDA →" llevan a `/juegos`.
+- [x] "CREAR CUENTA" y "EMPEZAR GRATIS →" llevan a `/auth`.
+- [x] Las secciones posteriores al hero aparecen al hacer scroll.
+- [x] Con `prefers-reduced-motion: reduce` o sin JavaScript, todas las secciones son visibles sin hacer scroll.
+- [x] A 375 px de ancho la home no tiene scroll horizontal.
 
 **Calidad**
 
-- [ ] `npm run lint` termina sin errores.
-- [ ] `npm run build` termina sin errores ni advertencias de Cache Components.
-- [ ] La consola no muestra errores ni avisos de hidratación en `/` ni en `/juegos`.
+- [x] `npm run lint` termina sin errores.
+- [x] `npm run build` termina sin errores ni advertencias de Cache Components.
+- [x] La consola no muestra errores ni avisos de hidratación en `/` ni en `/juegos`.
 
 ---
 
