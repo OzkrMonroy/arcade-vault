@@ -4,6 +4,7 @@ import { FeatureIcon, type FeatureIconKind } from "@/components/home/feature-ico
 import { MiniCard } from "@/components/home/mini-card";
 import { Pricing } from "@/components/home/pricing";
 import { Silhouettes } from "@/components/home/silhouettes";
+import { Reveal } from "@/components/reveal";
 import { GAMES, type GameColor } from "@/lib/games";
 
 const FEATURES: { icon: FeatureIconKind; title: string; desc: string; color: GameColor }[] = [
@@ -49,7 +50,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-section">
+      <Reveal className="home-section">
         <div className="section-head">
           <div className="kicker pixel neon-magenta">{"// 01"}</div>
           <h2 className="section-title">¿POR QUÉ ARCADE VAULT?</h2>
@@ -64,9 +65,9 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-      </section>
+      </Reveal>
 
-      <section className="home-section">
+      <Reveal className="home-section">
         <div className="section-head">
           <div className="kicker pixel neon-cyan">{"// 02"}</div>
           <h2 className="section-title">JUEGOS DISPONIBLES AHORA</h2>
@@ -80,9 +81,9 @@ export default function HomePage() {
         <div className="mt-6 text-center">
           <Link href="/juegos" className="btn lg">VER TODOS LOS JUEGOS →</Link>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="home-stats">
+      <Reveal className="home-stats">
         <div className="stats-inner">
           {STATS.map((s) => (
             <div key={s.unit} className="stat-block">
@@ -92,31 +93,31 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-      </section>
+      </Reveal>
 
-      <section className="home-section">
+      <Reveal className="home-section">
         <div className="section-head">
           <div className="kicker pixel neon-yellow">{"// 03"}</div>
           <h2 className="section-title">ACTIVIDAD EN VIVO</h2>
           <div className="section-rule" />
         </div>
         <Activity />
-      </section>
+      </Reveal>
 
-      <section className="home-section">
+      <Reveal className="home-section">
         <div className="section-head">
           <div className="kicker pixel neon-green">{"// 04"}</div>
           <h2 className="section-title">PRECIOS</h2>
           <div className="section-rule" />
         </div>
         <Pricing />
-      </section>
+      </Reveal>
 
-      <section className="home-final">
+      <Reveal className="home-final">
         <h2 className="final-title pixel">¿LISTO PARA JUGAR?</h2>
         <Link href="/juegos" className="btn xl pulse final-cta">INSERTAR MONEDA →</Link>
         <div className="final-tag">Gratis. Sin registro obligatorio. Empieza en segundos.</div>
-      </section>
+      </Reveal>
     </div>
   );
 }
