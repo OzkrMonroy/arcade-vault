@@ -1,0 +1,13 @@
+# Prototipo de referencia; no es código de la app.
+references/
+
+# Skills instaladas con `npx skills`.
+.agents/
+.claude/skills/
+
+# Lo reescribe `next dev`.
+AGENTS.md
+
+# Generados.
+package-lock.json
+skills-lock.json
