@@ -204,7 +204,15 @@
   .av-nav .auth-btn { margin-left: 16px; }
   .av-nav .hamburger { display: none; }
 
-  @media (max-width: 840px) {
+  /* Con cuatro enlaces la barra necesita 1305px; compactada, 1151px. Por debajo, menú móvil. */
+  @media (min-width: 1181px) and (max-width: 1340px) {
+    .av-nav { gap: 16px; padding: 14px 24px; white-space: nowrap; }
+    .av-nav .links { margin-left: 8px; gap: 0; }
+    .av-nav .links a { padding: 10px; letter-spacing: 0.1em; }
+    .av-nav .links a.active::after { left: 10px; right: 10px; }
+    .av-nav .auth-btn { margin-left: 0; }
+  }
+  @media (max-width: 1180px) {
     .av-nav { padding: 12px 16px; }
     .av-nav .links { display: none; }
     .av-nav .coin-counter { display: none; }

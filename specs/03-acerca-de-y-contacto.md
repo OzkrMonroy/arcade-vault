@@ -33,6 +33,7 @@ Por eso fija también cómo se guardan las variables de entorno.
   - Si el envío falla, se conserva lo escrito y aparece un mensaje de error rojo sobre el botón.
 - Un correo en texto plano al equipo por cada envío, con "responder a" apuntando al visitante.
 - `Nav` (barra y panel móvil): enlace "Acerca de" a `/acerca-de`, después de "Salón de la Fama". Activo solo en esa ruta.
+- `Nav` en una sola línea con cuatro enlaces: barra compacta entre 1181 y 1340 px, y menú hamburguesa hasta 1180 px (antes, hasta 840 px).
 - Variables de entorno documentadas en `.env.template`, y `.gitignore` que ignora todos los `.env*` menos esa plantilla.
 
 **Fuera de alcance (para futuras specs):**
@@ -92,7 +93,7 @@ Convenciones:
 
 ```
 app/
-  globals.css                   // (modifica) estilos de About en @layer components
+  globals.css                   // (modifica) estilos de About en @layer components y cortes de Nav
   acerca-de/page.tsx            // (nuevo) página de servidor, con su metadata
   acerca-de/actions.ts          // (nuevo) "use server": sendContactMessage
 components/
@@ -132,6 +133,7 @@ Antes del paso 6, el usuario crea la clave en Resend y rellena su `.env`.
 - [ ] Los textos coinciden literalmente con los de `about.jsx`.
 - [ ] La barra y el panel móvil muestran "Inicio", "Biblioteca", "Salón de la Fama" y "Acerca de", en ese orden.
 - [ ] En `/acerca-de` solo está activo "Acerca de"; en `/`, `/juegos` y `/salon` no lo está.
+- [ ] Por encima de 1180 px la barra se ve en una sola línea y sin cortes; hasta 1180 px aparece el menú hamburguesa.
 - [ ] Pulsar "Acerca de" en el panel móvil navega y cierra el panel.
 - [ ] El separador y el bloque de contacto aparecen al hacer scroll.
 - [ ] Con `prefers-reduced-motion: reduce`, ambos son visibles sin hacer scroll.
@@ -180,6 +182,8 @@ Antes del paso 6, el usuario crea la clave en Resend y rellena su `.env`.
 - **No:** confirmación al visitante. Resend la rechazaría con `onboarding@resend.dev`.
 - **Sí:** texto plano. Evita dependencias y la inyección de HTML del visitante.
 - **Sí:** `.gitignore` con `.env*` y `!.env.template`. Sustituye al cambio sin confirmar que solo ignoraba `.env` y dejaba expuesto `.env.local`.
+- **Sí:** compactar `Nav` entre 1181 y 1340 px y mostrar la hamburguesa hasta 1180 px. Decidido durante la implementación: con el cuarto enlace la barra necesita 1305 px, o 1151 px compactada, y se partía a 1280 px.
+- **No:** solo adelantar la hamburguesa. Muchos portátiles verían el menú móvil.
 
 **Técnicas, a validar al revisar esta spec**
 
