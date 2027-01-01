@@ -1,6 +1,6 @@
 # SPEC 03 — Página "Acerca de" y correo de contacto
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-28
 > **Objetivo:** Mostrar en `/acerca-de` la pantalla de `references/templates/home-about/about.jsx` y hacer que su formulario de contacto envíe un correo real al equipo con Resend.
@@ -129,40 +129,40 @@ Antes del paso 6, el usuario crea la clave en Resend y rellena su `.env`.
 
 **Página y navegación**
 
-- [ ] `/acerca-de` muestra los tres bloques en el orden definido en el alcance.
-- [ ] Los textos coinciden literalmente con los de `about.jsx`.
-- [ ] La barra y el panel móvil muestran "Inicio", "Biblioteca", "Salón de la Fama" y "Acerca de", en ese orden.
-- [ ] En `/acerca-de` solo está activo "Acerca de"; en `/`, `/juegos` y `/salon` no lo está.
-- [ ] Por encima de 1180 px la barra se ve en una sola línea y sin cortes; hasta 1180 px aparece el menú hamburguesa.
-- [ ] Pulsar "Acerca de" en el panel móvil navega y cierra el panel.
-- [ ] El separador y el bloque de contacto aparecen al hacer scroll.
-- [ ] Con `prefers-reduced-motion: reduce`, ambos son visibles sin hacer scroll.
-- [ ] A 375 px de ancho la página no tiene scroll horizontal.
+- [x] `/acerca-de` muestra los tres bloques en el orden definido en el alcance.
+- [x] Los textos coinciden literalmente con los de `about.jsx`.
+- [x] La barra y el panel móvil muestran "Inicio", "Biblioteca", "Salón de la Fama" y "Acerca de", en ese orden.
+- [x] En `/acerca-de` solo está activo "Acerca de"; en `/`, `/juegos` y `/salon` no lo está.
+- [x] Por encima de 1180 px la barra se ve en una sola línea y sin cortes; hasta 1180 px aparece el menú hamburguesa.
+- [x] Pulsar "Acerca de" en el panel móvil navega y cierra el panel.
+- [x] El separador y el bloque de contacto aparecen al hacer scroll.
+- [x] Con `prefers-reduced-motion: reduce`, ambos son visibles sin hacer scroll.
+- [x] A 375 px de ancho la página no tiene scroll horizontal.
 
 **Formulario**
 
-- [ ] Enviar con un campo vacío o solo con espacios hace temblar el formulario y no genera ninguna petición.
-- [ ] Un correo sin formato válido, como "abc", muestra el aviso nativo del navegador y no genera ninguna petición.
-- [ ] Durante el envío, el botón está deshabilitado y dice "ENVIANDO…".
-- [ ] Un envío correcto con el nombre "px_kai" muestra la terminal con "GRACIAS, PX_KAI.".
-- [ ] "ENVIAR OTRO MENSAJE" muestra el formulario con los tres campos vacíos.
-- [ ] Con una `RESEND_API_KEY` inválida aparece el mensaje de error, se conservan los tres campos y no aparece la terminal.
-- [ ] Reintentar con éxito después de un error muestra la terminal.
+- [x] Enviar con un campo vacío o solo con espacios hace temblar el formulario y no genera ninguna petición.
+- [x] Un correo sin formato válido, como "abc", muestra el aviso nativo del navegador y no genera ninguna petición.
+- [x] Durante el envío, el botón está deshabilitado y dice "ENVIANDO…".
+- [x] Un envío correcto con el nombre "px_kai" muestra la terminal con "GRACIAS, PX_KAI.".
+- [x] "ENVIAR OTRO MENSAJE" muestra el formulario con los tres campos vacíos.
+- [x] Con una `RESEND_API_KEY` inválida aparece el mensaje de error, se conservan los tres campos y no aparece la terminal.
+- [x] Reintentar con éxito después de un error muestra la terminal.
 
 **Correo**
 
-- [ ] El correo llega a `CONTACT_TO_EMAIL` con el nombre, el correo y el mensaje del visitante.
-- [ ] Al pulsar "Responder" en el cliente de correo, el destinatario es el correo del visitante.
-- [ ] Un mensaje que contiene `<b>hola</b>` llega con las etiquetas como texto visible.
-- [ ] Sin `CONTACT_TO_EMAIL`, el formulario muestra el error y el servidor registra qué variable falta.
+- [x] El correo llega a `CONTACT_TO_EMAIL` con el nombre, el correo y el mensaje del visitante.
+- [x] Al pulsar "Responder" en el cliente de correo, el destinatario es el correo del visitante.
+- [x] Un mensaje que contiene `<b>hola</b>` llega con las etiquetas como texto visible.
+- [x] Sin `CONTACT_TO_EMAIL`, el formulario muestra el error y el servidor registra qué variable falta.
 
 **Secretos y calidad**
 
-- [ ] `git check-ignore .env .env.local` lista ambos archivos y `.env.template` se puede añadir a git.
-- [ ] Tras `npm run build`, buscar `RESEND_API_KEY` y el valor de la clave en `.next/static` no da resultados.
-- [ ] `npm run lint` termina sin errores.
-- [ ] `npm run build` termina sin errores ni advertencias de Cache Components.
-- [ ] La consola no muestra errores ni avisos de hidratación en `/acerca-de`.
+- [x] `git check-ignore .env .env.local` lista ambos archivos y `.env.template` se puede añadir a git.
+- [x] Tras `npm run build`, buscar `RESEND_API_KEY` y el valor de la clave en `.next/static` no da resultados.
+- [x] `npm run lint` termina sin errores.
+- [x] `npm run build` termina sin errores ni advertencias de Cache Components.
+- [x] La consola no muestra errores ni avisos de hidratación en `/acerca-de`.
 
 ---
 
