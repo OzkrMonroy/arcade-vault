@@ -15,7 +15,7 @@ export function AuthForm() {
   const [email, setEmail] = useState("");
 
   // Login simulado: solo se guarda el nombre; correo y contraseña no se usan.
-  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+  const submit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     login(user);
     router.push("/juegos");
